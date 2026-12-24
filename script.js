@@ -69,7 +69,7 @@ async function abrirCartao() {
 function criarPetala() {
   const p = document.createElement('div');
   p.className = 'petala';
-  p.textContent = ['🌸','🌷','✨','💗'][Math.floor(Math.random()*4)];
+  p.textContent = ['🌸','🌷','✨','💗','🥰'][Math.floor(Math.random()*5)];
   p.style.left = Math.random()*100+'vw';
   p.style.fontSize = (12+Math.random()*15)+'px';
   p.style.animationDuration = (7+Math.random()*4)+'s';
