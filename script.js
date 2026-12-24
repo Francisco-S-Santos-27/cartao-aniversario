@@ -1,3 +1,5 @@
+document.documentElement.classList.add('js');
+
 let efeitosAtivos = false;
 let audioContext = null;
 let fontesAudio = [];
@@ -42,6 +44,7 @@ async function abrirCartao() {
   const principal = document.getElementById('principal');
 
   intro.style.opacity = '0';
+  intro.style.webkitTransform = 'scale(1.08)';
   intro.style.transform = 'scale(1.08)';
 
   await esperar(1100);
@@ -70,6 +73,7 @@ function criarPetala() {
   p.style.left = Math.random()*100+'vw';
   p.style.fontSize = (12+Math.random()*15)+'px';
   p.style.animationDuration = (7+Math.random()*4)+'s';
+  p.style.webkitAnimationDuration = p.style.animationDuration;
   document.body.appendChild(p);
   setTimeout(() => p.remove(), 12000);
 }

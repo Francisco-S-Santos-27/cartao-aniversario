@@ -8,6 +8,7 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
   font-family: Poppins, sans-serif;
+  -webkit-text-size-adjust: 100%;
   background: #241322;
 }
 
@@ -21,6 +22,7 @@ button {
   cursor: pointer;
   -webkit-appearance: none;
   appearance: none;
+  -webkit-tap-highlight-color: transparent;
   -webkit-transition: .4s;
   transition: .4s;
   font-size: 13px;
@@ -141,6 +143,10 @@ button:hover {
 
 .borda {
   position: absolute;
+  top: 8px;
+  right: 8px;
+  bottom: 8px;
+  left: 8px;
   inset: 8px;
   border: 1px solid #e8d4b1;
   border-radius: 19px;
@@ -224,8 +230,8 @@ button:hover {
   opacity: 0;
   -webkit-transform: translateY(20px);
   transform: translateY(20px);
-  -webkit-transition: 1.3s;
-  transition: 1.3s;
+  -webkit-transition: opacity 1.3s, -webkit-transform 1.3s;
+  transition: opacity 1.3s, transform 1.3s;
 }
 
 .biblia.visivel {
@@ -394,4 +400,93 @@ button:hover {
     -webkit-transition-duration: .01ms !important;
     transition-duration: .01ms !important;
   }
+}
+
+html:not(.js) #intro,
+html:not(.js) .botoes {
+  display: none;
+}
+
+html:not(.js) #principal,
+html:not(.js) .biblia {
+  opacity: 1;
+  -webkit-transform: none;
+  transform: none;
+}
+
+.petalas-css {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.petalas-css span {
+  position: absolute;
+  top: -40px;
+  -webkit-animation: queda 10s linear infinite;
+  animation: queda 10s linear infinite;
+}
+
+.petalas-css span:nth-child(1) {
+  left: 8%;
+  font-size: 18px;
+  -webkit-animation-delay: -2s;
+  animation-delay: -2s;
+  -webkit-animation-duration: 8s;
+  animation-duration: 8s;
+}
+
+.petalas-css span:nth-child(2) {
+  left: 24%;
+  font-size: 15px;
+  -webkit-animation-delay: -6s;
+  animation-delay: -6s;
+  -webkit-animation-duration: 11s;
+  animation-duration: 11s;
+}
+
+.petalas-css span:nth-child(3) {
+  left: 43%;
+  font-size: 20px;
+  -webkit-animation-delay: -4s;
+  animation-delay: -4s;
+  -webkit-animation-duration: 9s;
+  animation-duration: 9s;
+}
+
+.petalas-css span:nth-child(4) {
+  left: 61%;
+  font-size: 16px;
+  -webkit-animation-delay: -8s;
+  animation-delay: -8s;
+  -webkit-animation-duration: 12s;
+  animation-duration: 12s;
+}
+
+.petalas-css span:nth-child(5) {
+  left: 79%;
+  font-size: 19px;
+  -webkit-animation-delay: -3s;
+  animation-delay: -3s;
+  -webkit-animation-duration: 10s;
+  animation-duration: 10s;
+}
+
+.petalas-css span:nth-child(6) {
+  left: 94%;
+  font-size: 14px;
+  -webkit-animation-delay: -7s;
+  animation-delay: -7s;
+  -webkit-animation-duration: 9s;
+  animation-duration: 9s;
+}
+
+.js .petalas-css {
+  display: none;
 }
