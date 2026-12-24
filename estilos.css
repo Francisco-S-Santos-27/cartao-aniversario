@@ -19,11 +19,15 @@ button {
   color: #58334c;
   font-family: Poppins,sans-serif;
   cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-transition: .4s;
   transition: .4s;
   font-size: 13px;
 }
 
 button:hover {
+  -webkit-transform: translateY(-3px);
   transform: translateY(-3px);
   box-shadow: 0 0 20px #e5b6d2;
 }
@@ -32,20 +36,35 @@ button:hover {
 
 #intro {
   position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
   z-index: 10;
+  display: -webkit-box;
+  display: -webkit-flex;
   display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: column;
   flex-direction: column;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
   align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
   justify-content: center;
   padding: 25px;
   text-align: center;
   background: radial-gradient(circle,#75445f,#321b32 65%,#170d1a);
+  -webkit-transition: opacity 1.4s, -webkit-transform 1.4s;
   transition: opacity 1.4s, transform 1.4s;
 }
 
 .intro-flor {
   font-size: 45px;
+  -webkit-animation: flutuar 3s infinite ease-in-out;
   animation: flutuar 3s infinite ease-in-out;
 }
 
@@ -60,9 +79,11 @@ button:hover {
 #intro h1 {
   font-family: 'Great Vibes',cursive;
   font-weight: normal;
+  font-size: 60px;
   font-size: clamp(60px,15vw,90px);
   color: #f4d9a2;
   margin: 20px 0;
+  -webkit-animation: brilho 3s infinite alternate;
   animation: brilho 3s infinite alternate;
 }
 
@@ -82,11 +103,18 @@ button:hover {
 
 #principal {
   min-height: 100vh;
+  display: -webkit-box;
+  display: -webkit-flex;
   display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
   align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
   justify-content: center;
   padding: 35px 15px;
   opacity: 0;
+  -webkit-transition: opacity 2s ease;
   transition: opacity 2s ease;
   background: radial-gradient(ellipse at top,#68405c,#271629 75%);
 }
@@ -107,6 +135,7 @@ button:hover {
   background: linear-gradient(145deg,#fffafd,#f9eaf3);
   color: #80526c;
   box-shadow: 0 15px 70px #120b19;
+  -webkit-animation: subir 1.7s ease both;
   animation: subir 1.7s ease both;
 }
 
@@ -121,6 +150,7 @@ button:hover {
 .flores {
   font-size: 34px;
   margin-bottom: 18px;
+  -webkit-animation: flutuar 4s infinite;
   animation: flutuar 4s infinite;
 }
 
@@ -145,13 +175,16 @@ button:hover {
 .nome {
   font-family: 'Great Vibes',cursive;
   font-weight: normal;
+  font-size: 47px;
   font-size: clamp(47px,12vw,66px);
   margin: 15px 0;
   background: linear-gradient(90deg,#a9783f,#f8e5a9,#bd8c45,#fff0bd,#a9783f);
   background-size: 300% auto;
-  background-clip: text;
   -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   color: transparent;
+  -webkit-animation: dourado 5s linear infinite;
   animation: dourado 5s linear infinite;
 }
 
@@ -178,6 +211,7 @@ button:hover {
 
 .digitando {
   border-right: 2px solid #bd8c57;
+  -webkit-animation: cursor .8s infinite;
   animation: cursor .8s infinite;
 }
 
@@ -188,12 +222,15 @@ button:hover {
   border-radius: 18px;
   background: linear-gradient(135deg,#fff3f8,#f5e8f4);
   opacity: 0;
+  -webkit-transform: translateY(20px);
   transform: translateY(20px);
+  -webkit-transition: 1.3s;
   transition: 1.3s;
 }
 
 .biblia.visivel {
   opacity: 1;
+  -webkit-transform: translateY(0);
   transform: translateY(0);
 }
 
@@ -214,10 +251,20 @@ button:hover {
 }
 
 .botoes {
+  display: -webkit-box;
+  display: -webkit-flex;
   display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: column;
   flex-direction: column;
-  gap: 12px;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
   align-items: center;
+}
+
+.botoes button + button {
+  margin-top: 12px;
 }
 
 .music {
@@ -240,6 +287,7 @@ button:hover {
   top: -40px;
   pointer-events: none;
   z-index: 20;
+  -webkit-animation: queda linear forwards;
   animation: queda linear forwards;
 }
 
@@ -252,6 +300,7 @@ button:hover {
   box-shadow: 0 0 12px 4px #e9c477;
   pointer-events: none;
   z-index: 15;
+  -webkit-animation: subirLuz 5s linear forwards;
   animation: subirLuz 5s linear forwards;
 }
 
@@ -262,27 +311,59 @@ button:hover {
   color: #ba9464;
 }
 
+@-webkit-keyframes queda {
+  to {
+    -webkit-transform: translateY(110vh) rotate(600deg);
+    transform: translateY(110vh) rotate(600deg);
+    opacity: 0;
+  }
+}
+
 @keyframes queda {
   to {
+    -webkit-transform: translateY(110vh) rotate(600deg);
     transform: translateY(110vh) rotate(600deg);
+    opacity: 0;
+  }
+}
+
+@-webkit-keyframes subirLuz {
+  to {
+    -webkit-transform: translateY(-180px) scale(1.5);
+    transform: translateY(-180px) scale(1.5);
     opacity: 0;
   }
 }
 
 @keyframes subirLuz {
   to {
+    -webkit-transform: translateY(-180px) scale(1.5);
     transform: translateY(-180px) scale(1.5);
     opacity: 0;
   }
 }
 
+@-webkit-keyframes subir {
+  from { -webkit-transform: translateY(45px); transform: translateY(45px); opacity: 0; }
+  to { -webkit-transform: translateY(0); transform: translateY(0); opacity: 1; }
+}
+
 @keyframes subir {
-  from { transform: translateY(45px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+  from { -webkit-transform: translateY(45px); transform: translateY(45px); opacity: 0; }
+  to { -webkit-transform: translateY(0); transform: translateY(0); opacity: 1; }
+}
+
+@-webkit-keyframes dourado {
+  to { background-position: 300% center; }
 }
 
 @keyframes dourado {
   to { background-position: 300% center; }
+}
+
+@-webkit-keyframes brilho {
+  from { text-shadow: 0 0 10px #d6a35d; }
+  to { text-shadow: 0 0 35px #ffe0a4; }
 }
 
 @keyframes brilho {
@@ -290,8 +371,16 @@ button:hover {
   to { text-shadow: 0 0 35px #ffe0a4; }
 }
 
+@-webkit-keyframes flutuar {
+  50% { -webkit-transform: translateY(-8px); transform: translateY(-8px); }
+}
+
 @keyframes flutuar {
-  50% { transform: translateY(-8px); }
+  50% { -webkit-transform: translateY(-8px); transform: translateY(-8px); }
+}
+
+@-webkit-keyframes cursor {
+  50% { border-color: transparent; }
 }
 
 @keyframes cursor {
@@ -300,7 +389,9 @@ button:hover {
 
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after {
+    -webkit-animation-duration: .01ms !important;
     animation-duration: .01ms !important;
+    -webkit-transition-duration: .01ms !important;
     transition-duration: .01ms !important;
   }
 }
